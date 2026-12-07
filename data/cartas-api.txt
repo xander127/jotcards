@@ -1,0 +1,133 @@
+{
+  "juego": "Juega o Toma",
+  "version": "1.0",
+  "totalCartas": 18,
+  "cartas": [
+    [
+      "JT-001",
+      "Verdad",
+      "#FF2A6D",
+      "suave",
+      "¿Cuál es la mayor mentira que dijiste esta semana en una reunión o salida?"
+    ],
+    [
+      "JT-002",
+      "Reto",
+      "#FF7B00",
+      "medio",
+      "Haz un brindis dramático de 15 segundos como si estuvieras ganando un premio y tómate un sorbo."
+    ],
+    [
+      "JT-003",
+      "Pregunta Incómoda",
+      "#8A2BE2",
+      "picante",
+      "De las personas presentes en la mesa, ¿a quién elegirías para salir de apuros y a quién no le confiarías un secreto?"
+    ],
+    [
+      "JT-004",
+      "Todos Toman",
+      "#05D9E8",
+      "suave",
+      "¡Arriba esos vasos! Toman todos los que hayan llegado tarde a alguna reunión este mes."
+    ],
+    [
+      "JT-005",
+      "Verdad",
+      "#FF2A6D",
+      "medio",
+      "¿Cuál es el mensaje más vergonzoso que enviaste y borraste antes de que lo leyeran?"
+    ],
+    [
+      "JT-006",
+      "Reto",
+      "#FF7B00",
+      "picante",
+      "Deja que la persona a tu derecha revise tu historial de búsqueda o elija una canción para poner en voz alta."
+    ],
+    [
+      "JT-007",
+      "Pregunta Incómoda",
+      "#8A2BE2",
+      "medio",
+      "¿Qué es algo que finges entender o disfrutar en reuniones solo para encajar?"
+    ],
+    [
+      "JT-008",
+      "Castigo / Toma",
+      "#FF0055",
+      "picante",
+      "Si decides no responder o no cumplir la carta anterior, tomas dos sorbos seguidos."
+    ],
+    [
+      "JT-009",
+      "Verdad",
+      "#FF2A6D",
+      "suave",
+      "¿Cuál ha sido tu peor compra impulsiva en los últimos seis meses?"
+    ],
+    [
+      "JT-010",
+      "Reto",
+      "#FF7B00",
+      "suave",
+      "Habla con acento exagerado durante las siguientes dos rondas; cada vez que se te salga tu voz normal, tomas."
+    ],
+    [
+      "JT-011",
+      "Pregunta Incómoda",
+      "#8A2BE2",
+      "picante",
+      "¿A quién de aquí desbloqueaste o volviste a escribir sin que nadie más lo supiera?"
+    ],
+    [
+      "JT-012",
+      "Todos Toman",
+      "#05D9E8",
+      "medio",
+      "Toman todos los que alguna vez se hayan quedado dormidos en el transporte o en plena previa."
+    ],
+    [
+      "JT-013",
+      "Verdad",
+      "#FF2A6D",
+      "picante",
+      "¿Cuál es la excusa más absurda que has usado para cancelar un plan?"
+    ],
+    [
+      "JT-014",
+      "Reto",
+      "#FF7B00",
+      "medio",
+      "Imita el gesto o la frase más típica de la persona sentada frente a ti sin decir su nombre."
+    ],
+    [
+      "JT-015",
+      "Pregunta Incómoda",
+      "#8A2BE2",
+      "picante",
+      "¿Qué opinión impopular tienes sobre el grupo o sobre las reuniones que nadie se atreve a decir?"
+    ],
+    [
+      "JT-016",
+      "Castigo / Toma",
+      "#FF0055",
+      "medio",
+      "El grupo vota: si creen que mentiste en tu última respuesta, tomas un sorbo."
+    ],
+    [
+      "JT-017",
+      "Verdad",
+      "#FF2A6D",
+      "medio",
+      "¿Cuál es la cosa más arriesgada que has hecho por pura curiosidad o adrenalina?"
+    ],
+    [
+      "JT-018",
+      "Reto",
+      "#FF7B00",
+      "picante",
+      "Envía un emoji misterioso a los últimos tres chats de tu teléfono y muestra las reacciones."
+    ]
+  ]
+}

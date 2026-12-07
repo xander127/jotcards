@@ -1,0 +1,505 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --accent: #ff2a6d;
+    --ink: #f8f7ff;
+    --muted: #aaa6bd;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    font-family: "Outfit", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background:
+        radial-gradient(circle at 50% 18%, rgba(255, 42, 109, 0.12), transparent 28rem),
+        radial-gradient(circle at 50% 100%, rgba(5, 217, 232, 0.08), transparent 24rem),
+        #09071a;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+.contenedor {
+    position: relative;
+    width: min(92vw, 540px);
+    min-height: 100svh;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 28px 18px 24px;
+    border: 5px solid rgba(255, 255, 255, 0.025);
+}
+
+.pantalla-menu {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.pantalla-menu[hidden],
+.pantalla-juego[hidden] {
+    display: none;
+}
+
+.marca {
+    width: min(330px, 88%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.marca img {
+    width: 100%;
+    max-height: 118px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.42));
+}
+
+.marca span {
+    color: var(--muted);
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.configuracion {
+    width: 100%;
+    display: grid;
+    gap: 16px;
+    text-align: left;
+}
+
+.selector-modo,
+.form-participante > label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--muted);
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.selector-modo select,
+.entrada-participante input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    outline: none;
+    background: #17112d;
+    color: var(--ink);
+    font: 500 0.95rem "Outfit", sans-serif;
+}
+
+.selector-modo select:focus,
+.entrada-participante input:focus {
+    border-color: #05d9e8;
+    box-shadow: 0 0 0 3px rgba(5, 217, 232, 0.14);
+}
+
+.entrada-participante {
+    display: flex;
+    gap: 8px;
+}
+
+.entrada-participante .boton-agregar {
+    width: auto;
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+.aviso {
+    min-height: 18px;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.estado-mazo {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.lista-participantes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+.lista-participantes li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px 5px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.055);
+    color: var(--ink);
+    font-size: 0.82rem;
+}
+
+.quitar-participante {
+    width: 24px;
+    min-height: 24px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: none;
+    color: white;
+    font: 700 1rem "Outfit", sans-serif;
+}
+
+.quitar-participante:hover {
+    transform: none;
+    background: rgba(255, 42, 109, 0.6);
+    box-shadow: none;
+}
+
+.turno-actual {
+    width: min(100%, 480px);
+    padding: 9px 12px;
+    border: 1px solid rgba(5, 217, 232, 0.18);
+    border-radius: 12px;
+    background: rgba(5, 217, 232, 0.06);
+    color: #8ceef6;
+    font-size: clamp(1rem, 4vw, 1.2rem);
+    font-weight: 700;
+}
+
+.pantalla-juego {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    width: 100%;
+    min-height: 100svh;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background:
+        radial-gradient(circle at 50% 18%, rgba(255, 42, 109, 0.12), transparent 28rem),
+        radial-gradient(circle at 50% 100%, rgba(5, 217, 232, 0.08), transparent 24rem),
+        #09071a;
+}
+
+.mesa {
+    position: relative;
+    width: min(100%, 480px);
+    display: grid;
+    place-items: center;
+}
+
+.decoracion {
+    position: absolute;
+    width: 78%;
+    height: 82%;
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    border-radius: 24px;
+    pointer-events: none;
+}
+
+.decoracion-uno {
+    transform: translate(-10px, 8px) rotate(-4deg);
+}
+
+.decoracion-dos {
+    transform: translate(10px, 10px) rotate(4deg);
+}
+
+.carta {
+    --accent: #ff2a6d;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: min(68svh, 430px);
+    overflow: hidden;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.065), transparent 35%),
+        linear-gradient(160deg, #201447 0%, #130d30 78%);
+    border: 1px solid color-mix(in srgb, var(--accent) 72%, white);
+    border-radius: 26px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    color: var(--ink);
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.48),
+        0 0 38px color-mix(in srgb, var(--accent) 18%, transparent),
+        inset 0 0 0 5px rgba(255, 255, 255, 0.025);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.carta::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -110px;
+    top: -110px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.12;
+    filter: blur(4px);
+}
+
+.carta.es-cambiando {
+    animation: revelar 0.38s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.carta-esquina {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    border-color: var(--accent);
+    opacity: 0.55;
+}
+
+.carta-esquina-superior {
+    top: 12px;
+    left: 12px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+    border-radius: 12px 0 0 0;
+}
+
+.carta-esquina-inferior {
+    right: 12px;
+    bottom: 12px;
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+    border-radius: 0 0 12px 0;
+}
+
+.carta-cabecera {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.badge {
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 0.96rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.indicador {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.indicador i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4cf6a6;
+    box-shadow: 0 0 12px #4cf6a6;
+}
+
+.texto-carta {
+    position: relative;
+    z-index: 1;
+    max-width: 310px;
+    margin: 28px auto;
+    font-family: "Outfit", "Segoe UI", sans-serif;
+    font-size: clamp(1.3rem, 5vw, 1.6rem);
+    line-height: 1.38;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+.accion-carta {
+    position: relative;
+    z-index: 1;
+    color: var(--muted);
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 0.88rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.meta {
+    position: relative;
+    z-index: 1;
+    color: var(--muted);
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 0.88rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+button {
+    width: 100%;
+    min-height: 58px;
+    padding: 12px 18px 12px 22px;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: 0.07em;
+    border: none;
+    border-radius: 18px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #6ef0ff, #05d9e8);
+    color: #0b1021;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow:
+        0 14px 30px rgba(5, 217, 232, 0.16),
+        inset 0 1px rgba(255, 255, 255, 0.75);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+button b {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(9, 7, 26, 0.12);
+    font-size: 1.25rem;
+}
+
+button:hover {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 38px rgba(5, 217, 232, 0.22);
+}
+
+button:active {
+    transform: translateY(1px) scale(0.99);
+}
+
+button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
+
+.carta:hover {
+    filter: brightness(1.05);
+    transform: translateY(-2px);
+}
+
+.carta:active {
+    transform: translateY(1px) scale(0.99);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    filter: grayscale(0.55);
+    opacity: 0.55;
+    transform: none;
+}
+
+.reglas {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--muted);
+    text-align: left;
+}
+
+.reglas summary {
+    color: var(--ink);
+    cursor: pointer;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.reglas ol {
+    display: grid;
+    gap: 8px;
+    padding: 12px 0 0 20px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+@keyframes revelar {
+    0% {
+        opacity: 0.2;
+        transform: translateY(12px) rotate(1deg) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0) scale(1);
+    }
+}
+
+@media (max-height: 720px) {
+    .contenedor {
+        gap: 10px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .marca img {
+        max-height: 82px;
+    }
+
+    .carta {
+        min-height: min(68svh, 360px);
+    }
+
+    .texto-carta {
+        margin: 18px auto;
+    }
+}
+
+@media (min-width: 700px) {
+    .contenedor {
+        width: min(92vw, 540px);
+    }
+}

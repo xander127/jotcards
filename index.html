@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juega o Toma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="contenedor">
+    <section id="menuPrincipal" class="pantalla-menu">
+      <header class="marca">
+        <img src="recursos/jot-card-logo.png" alt="Juega o Toma" />
+        <span>La mesa está servida</span>
+      </header>
+
+      <section class="configuracion" aria-label="Configuración de la partida">
+        <label class="selector-modo" for="modo">
+          <span>Modo de juego</span>
+          <select id="modo">
+            <option value="suave">Suave</option>
+            <option value="fuerte">Fuerte · 18+</option>
+          </select>
+        </label>
+
+        <form id="formParticipante" class="form-participante">
+          <label for="nombreParticipante">Participantes</label>
+          <div class="entrada-participante">
+            <input id="nombreParticipante" type="text" maxlength="24" placeholder="Escribe un nombre" autocomplete="off" />
+            <button type="submit" class="boton-agregar">Añadir</button>
+          </div>
+          <p id="avisoParticipantes" class="aviso" aria-live="polite">Añade al menos un participante para empezar.</p>
+          <ul id="listaParticipantes" class="lista-participantes" aria-label="Participantes añadidos"></ul>
+        </form>
+      </section>
+
+      <p id="estadoMazo" class="estado-mazo" aria-live="polite">Cargando mazo...</p>
+
+      <button id="btnIniciar" type="button" disabled>
+        <span>Iniciar partida</span>
+        <b aria-hidden="true">→</b>
+      </button>
+
+      <details class="reglas">
+        <summary>Reglas del juego</summary>
+        <ol>
+          <li>Añadan los nombres y elijan el modo antes de empezar.</li>
+          <li>La persona indicada lee su carta en voz alta; luego, toquen la carta para pasar el turno.</li>
+          <li>Respeten los límites de cada persona: cualquiera puede pasar una carta o proponer una alternativa, sin explicar por qué.</li>
+          <li>En modo fuerte, todas las personas deben ser mayores de 18 años.</li>
+          <li>Beber es opcional: pueden jugar con bebidas sin alcohol. No conduzcan después de consumir alcohol.</li>
+          <li>Pulsen Escape para volver al menú.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section id="pantallaJuego" class="pantalla-juego" aria-label="Partida" hidden>
+      <p id="turnoActual" class="turno-actual" aria-live="polite"></p>
+
+      <section class="mesa">
+        <div class="decoracion decoracion-uno"></div>
+        <div class="decoracion decoracion-dos"></div>
+
+        <button id="carta" class="carta" type="button" aria-label="Toca para sacar una carta">
+          <span class="carta-esquina carta-esquina-superior"></span>
+          <span class="carta-esquina carta-esquina-inferior"></span>
+
+          <span class="carta-cabecera">
+            <span id="tipo" class="badge">Cargando...</span>
+            <span class="indicador"><i></i> En juego</span>
+          </span>
+
+          <span id="texto" class="texto-carta">Preparando el mazo...</span>
+          <small id="meta" class="meta"></small>
+          <span class="accion-carta">Toca la carta para continuar</span>
+        </button>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
