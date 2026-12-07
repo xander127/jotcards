@@ -467,6 +467,19 @@ button:disabled {
     line-height: 1.5;
 }
 
+.creditos {
+    color: var(--muted);
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.creditos strong {
+    color: #8ceef6;
+    font-weight: 400;
+}
+
 @keyframes revelar {
     0% {
         opacity: 0.2;
